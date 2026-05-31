@@ -1,0 +1,30 @@
+# Checkov configuration
+# https://www.checkov.io/2.Basics/CLI%20Command%20Reference.html
+
+compact: false
+quiet: false
+soft-fail: false
+
+# Only scan HIGH and CRITICAL severity
+check:
+  - CRITICAL
+  - HIGH
+
+# Skip specific low-value checks for demo purposes
+skip-check:
+  - CKV_AWS_130  # Ensure VPC subnets do not assign public IP by default (not applicable)
+
+# Output formats
+output:
+  - cli
+  - sarif
+
+# SARIF output file
+output-file-path: .
+
+# Skip directories
+skip-path:
+  - .git
+  - .github/workflows
+  - node_modules
+  - .terraform

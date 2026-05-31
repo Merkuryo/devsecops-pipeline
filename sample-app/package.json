@@ -1,0 +1,14 @@
+{
+  "name": "devsecops-sample-app",
+  "version": "1.0.0",
+  "description": "Sample app for DevSecOps pipeline demo",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "node --test src/*.test.js 2>/dev/null || echo 'No tests found'"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

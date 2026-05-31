@@ -1,0 +1,31 @@
+rules:
+  - id: hardcoded-aws-access-key
+    pattern: |
+      $VAR = "AKIA..."
+    message: "Potential hardcoded AWS access key"
+    severity: ERROR
+    languages: [js, python, go, java]
+
+  - id: sql-injection-string-concat
+    patterns:
+      - pattern: |
+          $QUERY = "SELECT" + $VAR
+      - pattern: |
+          $QUERY = `SELECT ${...}`
+    message: "Potential SQL injection via string concatenation"
+    severity: ERROR
+    languages: [js, python]
+
+  - id: eval-usage
+    pattern: eval($X)
+    message: "Use of eval() is dangerous and should be avoided"
+    severity: WARNING
+    languages: [js, python]
+
+  - id: command-injection-exec
+    patterns:
+      - pattern: exec($CMD + $INPUT)
+      - pattern: exec(`...$INPUT...`)
+    message: "Potential command injection"
+    severity: ERROR
+    languages: [js, python]
